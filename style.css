@@ -125,7 +125,7 @@ button { font: inherit; }
 .navigation { display: flex; align-items: center; gap: 34px; color: var(--text-secondary); font-size: 13px; }
 .navigation a { transition: color .2s ease; }
 .navigation a:hover, .navigation a:focus-visible { color: var(--green); }
-.navigation .nav-cta { color: var(--green); background: transparent; border: 1px solid color-mix(in srgb, var(--green) 38%, transparent); padding: 10px 15px; border-radius: 2px; cursor: pointer; }
+.navigation .nav-cta { color: var(--green); background: transparent; border: 2px solid var(--green); padding: 10px 15px; border-radius: 2px; cursor: pointer; }
 .nav-connect { position: relative; }
 .connect-menu {
   position: absolute;
@@ -259,8 +259,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
   font: 800 7px/1 var(--sans);
   letter-spacing: -.02em;
 }
-.pega-logo { display: block; width: 42px; height: auto; flex: 0 0 42px; }
-:root:not([data-theme="cream"]):not([data-theme="sky"]) .pega-logo { filter: brightness(0) invert(1); }
+.pega-logo { display: block; width: 19px; height: 19px; flex: 0 0 19px; object-fit: contain; }
 .hero-facts { margin-top: 53px; display: flex; gap: 42px; }
 .hero-facts div { display: grid; gap: 4px; }
 .hero-facts strong { font: 700 26px var(--display); letter-spacing: -.05em; }
