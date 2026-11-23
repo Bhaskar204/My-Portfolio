@@ -24,11 +24,35 @@ navigation.querySelectorAll('a').forEach((link) => {
 
 const navConnect = document.querySelector('.nav-connect');
 const navCta = document.querySelector('.nav-cta');
+const resumeLink = document.querySelector('.resume-link');
+const resumeDialog = document.querySelector('.resume-dialog');
+const resumeDialogClose = document.querySelector('.resume-dialog-close');
 
 navCta.addEventListener('click', () => {
   const isOpen = navConnect.classList.toggle('is-open');
   navCta.setAttribute('aria-expanded', String(isOpen));
 });
+
+resumeLink.addEventListener('click', (event) => {
+  if (typeof resumeDialog.showModal !== 'function') {
+    return;
+  }
+
+  event.preventDefault();
+  navConnect.classList.remove('is-open');
+  navCta.setAttribute('aria-expanded', 'false');
+  resumeDialog.showModal();
+});
+
+resumeDialogClose.addEventListener('click', () => resumeDialog.close());
+
+resumeDialog.addEventListener('click', (event) => {
+  if (event.target === resumeDialog) {
+    resumeDialog.close();
+  }
+});
+
+resumeDialog.addEventListener('close', () => navCta.focus());
 
 document.addEventListener('click', (event) => {
   if (!navConnect.contains(event.target)) {
@@ -39,6 +63,11 @@ document.addEventListener('click', (event) => {
 
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
+    if (resumeDialog.open) {
+      resumeDialog.close();
+      return;
+    }
+
     navConnect.classList.remove('is-open');
     navCta.setAttribute('aria-expanded', 'false');
     navCta.focus();
